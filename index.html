@@ -122,51 +122,46 @@ button:hover{
 
 <script>
 
-function celebrate(){
+window.onload = function () {
+    celebrate();
+};
 
-document.getElementById("music").play();
+// Create balloons
+for (let i = 0; i < 20; i++) {
+    let b = document.createElement("div");
 
-for(let i=0;i<60;i++){
+    b.className = "balloon";
+    b.innerHTML = "🎈";
 
-let c=document.createElement("div");
-c.className="confetti";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.fontSize = (40 + Math.random() * 40) + "px";
+    b.style.animationDuration = (8 + Math.random() * 5) + "s";
+    b.style.animationDelay = Math.random() * 5 + "s";
 
-c.style.left=Math.random()*100+"vw";
-c.style.background=
-"hsl("+Math.random()*360+",100%,50%)";
-
-c.style.animationDuration=
-2+Math.random()*4+"s";
-
-document.body.appendChild(c);
-
-setTimeout(()=>c.remove(),6000);
-
+    document.body.appendChild(b);
 }
 
-}
+function celebrate() {
 
-// Balloons
-for(let i=0;i<15;i++){
+    for (let i = 0; i < 150; i++) {
 
-let b=document.createElement("div");
+        let c = document.createElement("div");
 
-b.className="balloon";
+        c.className = "confetti";
 
-b.innerHTML="🎈";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background =
+            "hsl(" + Math.random() * 360 + ",100%,50%)";
 
-b.style.left=Math.random()*100+"vw";
+        c.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
 
-b.style.fontSize=(40+Math.random()*40)+"px";
+        document.body.appendChild(c);
 
-b.style.animationDuration=
-(8+Math.random()*5)+"s";
-
-b.style.animationDelay=
-Math.random()*5+"s";
-
-document.body.appendChild(b);
-
+        setTimeout(() => {
+            c.remove();
+        }, 5000);
+    }
 }
 
 </script>
